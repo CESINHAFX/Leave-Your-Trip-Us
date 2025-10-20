@@ -68,6 +68,18 @@
           if (!container) return;
           container.innerHTML = html;
           markActiveLink(container);
+    // tirar barra de search do header pro pg about_us.html
+          const currentPage = window.location.pathname.split('/').pop();
+          if (currentPage === 'about_us.html' || currentPage === 'contact_us.html') {
+            const searchBar = document.getElementById('Research');
+            const btnSearch = document.getElementById('btnSearch');
+            const btnClean = document.getElementById('clean');
+            if (btnSearch && btnClean && searchBar) {
+              btnSearch.style.display = "none";
+              searchBar.style.display = "none";
+              btnClean.style.display = "none";
+            }
+          }
         })
         .catch(function(err) {
           console.error('Erro ao carregar fragmento:', err);
@@ -94,9 +106,23 @@
       var msg = prompt('Enviar mensagem para ' + name + '\nDigite sua mensagem:');
       if (msg) alert('Mensagem enviada a ' + name + ':\n\n' + msg);
     });
-
-    // carregar header e footer (caminhos relativos)
-    loadFragment('fragments/header.html', 'shared-header');
+    // tirar barra de search do header pro pg about_us.html
+    
+   // carregar header e footer (caminhos relativos)
+    loadFragment('fragments/header.html', 'shared-header', () => {
+    // tirar barra de search do header pro pg about_us.html
+          const currentPage = window.location.pathname.split('/').pop();
+          if (currentPage === 'about_us.html' || currentPage === 'contact_us.html') {
+            const searchBar = document.getElementById('Research');
+            const btnSearch = document.getElementById('btnSearch');
+            const btnClean = document.getElementById('clean');
+            if (btnSearch && btnClean && searchBar) {
+              btnSearch.style.display = "none";
+              searchBar.style.display = "none";
+              btnClean.style.display = "none";
+            }
+          }
+        });
     loadFragment('fragments/footer.html', 'shared-footer');
   </script>
 </body>
